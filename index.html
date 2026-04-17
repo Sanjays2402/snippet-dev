@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Snippet.dev — your code, searchable</title>
+<link rel="stylesheet" href="style.css"/>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/atom-one-dark.min.css"/>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📝</text></svg>"/>
+</head>
+<body>
+<aside class="sidebar">
+  <div class="brand">📝 <strong>Snippet.dev</strong></div>
+  <div class="search-wrap">
+    <input id="search" placeholder="Search snippets… (⌘K)" autocomplete="off"/>
+  </div>
+  <button id="new-btn" class="btn primary">+ New snippet</button>
+  <div class="tag-filters" id="tag-filters"></div>
+  <div class="snippet-list" id="snippet-list"></div>
+</aside>
+
+<main class="main">
+  <div id="empty-state" class="empty-state">
+    <div class="empty-icon">📝</div>
+    <h2>No snippet selected</h2>
+    <p>Create a new snippet or search your collection.</p>
+    <div class="kbd-hints">
+      <div><kbd>⌘</kbd><kbd>K</kbd> search</div>
+      <div><kbd>⌘</kbd><kbd>N</kbd> new</div>
+      <div><kbd>⌘</kbd><kbd>S</kbd> save</div>
+    </div>
+  </div>
+
+  <div id="editor" class="editor hidden">
+    <div class="editor-head">
+      <input id="title" class="title-input" placeholder="Snippet title"/>
+      <div class="editor-actions">
+        <select id="lang">
+          <option value="javascript">JavaScript</option>
+          <option value="typescript">TypeScript</option>
+          <option value="python">Python</option>
+          <option value="bash">Bash</option>
+          <option value="go">Go</option>
+          <option value="rust">Rust</option>
+          <option value="java">Java</option>
+          <option value="cpp">C++</option>
+          <option value="sql">SQL</option>
+          <option value="json">JSON</option>
+          <option value="yaml">YAML</option>
+          <option value="html">HTML</option>
+          <option value="css">CSS</option>
+          <option value="markdown">Markdown</option>
+          <option value="plaintext">Plain text</option>
+        </select>
+        <button id="copy-btn" class="btn">Copy</button>
+        <button id="save-btn" class="btn primary">Save</button>
+        <button id="del-btn" class="btn danger">Delete</button>
+      </div>
+    </div>
+    <input id="tags" class="tags-input" placeholder="Tags, comma-separated (e.g. utility, regex)"/>
+    <div class="editor-body">
+      <textarea id="code" placeholder="Paste or write your code…" spellcheck="false"></textarea>
+      <pre class="preview"><code id="preview-code"></code></pre>
+    </div>
+    <div class="editor-foot">
+      <span id="meta" class="meta"></span>
+    </div>
+  </div>
+</main>
+
+<div id="toast" class="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/core.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/javascript.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/typescript.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/python.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/bash.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/go.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/rust.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/java.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/cpp.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/sql.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/json.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/yaml.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/xml.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/css.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/languages/markdown.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
