@@ -194,8 +194,8 @@ document.addEventListener('keydown', e => {
   if(mod && e.key === 's'){ e.preventDefault(); if(!$('editor').classList.contains('hidden')) saveSnippet(); }
 });
 
-// seed if empty
-if(!get().length){
+// seed on the first visit only, so a library the user emptied stays empty
+if(localStorage.getItem(DB) === null){
   save([{
     id:'seed1', title:'Debounce', lang:'javascript',
     tags:['utility','performance'],
