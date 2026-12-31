@@ -97,7 +97,7 @@ function newSnippet(){
   $('editor').classList.remove('hidden');
   preview();
   $('title').focus();
-  dirty = true;
+  dirty = false;
 }
 
 function saveSnippet(){
@@ -132,6 +132,7 @@ function deleteSnippet(){
   toast('Deleted');
 }
 function newBlank(){
+  dirty = false;
   $('editor').classList.add('hidden');
   $('empty-state').classList.remove('hidden');
 }
